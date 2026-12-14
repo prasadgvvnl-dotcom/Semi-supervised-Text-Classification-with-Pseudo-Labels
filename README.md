@@ -51,3 +51,7 @@ The app runs on CPU and needs no internet once installed: the tokenizer, model a
 Hugging Face `transformers` and `datasets`; DistilBERT (Sanh et al., 2019); AG News (Zhang et al., 2015); Flask.
 The training loop follows the standard PyTorch / Hugging Face fine-tuning pattern, adapted.
 
+## AI- Declaration 
+Generative AI tools, were used in some part of the development for assistance, entire application folder were manually executed and verified by me. 
+
+
