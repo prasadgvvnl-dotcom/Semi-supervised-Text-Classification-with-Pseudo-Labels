@@ -1,0 +1,29 @@
+[
+  {
+    "text": "Manchester United came from behind to beat Arsenal 2-1 at Old Trafford on Saturday, with a late header settling the match.",
+    "notebook_probabilities": {
+      "World": 0.0003607134276535362,
+      "Sports": 0.9993313550949097,
+      "Business": 0.00015651046123821288,
+      "Sci/Tech": 0.00015139915922190994
+    }
+  },
+  {
+    "text": "Oil prices climbed to a three-month high after OPEC members agreed to cut output, lifting shares in energy companies.",
+    "notebook_probabilities": {
+      "World": 0.0004952455055899918,
+      "Sports": 0.00018651119899004698,
+      "Business": 0.9989187717437744,
+      "Sci/Tech": 0.0003994985017925501
+    }
+  },
+  {
+    "text": "Researchers unveiled a new chip design that cuts the power needed to run machine-learning software on mobile phones.",
+    "notebook_probabilities": {
+      "World": 0.00023628579219803214,
+      "Sports": 0.00016657283413223922,
+      "Business": 0.0004558977670967579,
+      "Sci/Tech": 0.9991412162780762
+    }
+  }
+]

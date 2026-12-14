@@ -1,0 +1,185 @@
+{
+  "machine": "Darwin 24.5.0 | Apple M1 | Python 3.12.0",
+  "torch": "2.14.1",
+  "transformers": "5.22.1",
+  "model_load_seconds": 2.34,
+  "parity": [
+    {
+      "text": "Manchester United came from behind to beat Arsenal 2-1 at Old Trafford on Saturday, with a late header settling the match.",
+      "notebook": {
+        "World": 0.0003607134276535362,
+        "Sports": 0.9993313550949097,
+        "Business": 0.00015651046123821288,
+        "Sci/Tech": 0.00015139915922190994
+      },
+      "app": {
+        "Business": 0.00015651127614546567,
+        "Sci/Tech": 0.00015119748422876,
+        "Sports": 0.9993316531181335,
+        "World": 0.00036062480648979545
+      },
+      "max_abs_diff": 2.980232238769531e-07,
+      "equal_to_3dp": true
+    },
+    {
+      "text": "Oil prices climbed to a three-month high after OPEC members agreed to cut output, lifting shares in energy companies.",
+      "notebook": {
+        "World": 0.0004952455055899918,
+        "Sports": 0.00018651119899004698,
+        "Business": 0.9989187717437744,
+        "Sci/Tech": 0.0003994985017925501
+      },
+      "app": {
+        "Business": 0.9989176988601685,
+        "Sci/Tech": 0.00040011724922806025,
+        "Sports": 0.0001866852107923478,
+        "World": 0.0004955412587150931
+      },
+      "max_abs_diff": 1.0728836059570312e-06,
+      "equal_to_3dp": true
+    },
+    {
+      "text": "Researchers unveiled a new chip design that cuts the power needed to run machine-learning software on mobile phones.",
+      "notebook": {
+        "World": 0.00023628579219803214,
+        "Sports": 0.00016657283413223922,
+        "Business": 0.0004558977670967579,
+        "Sci/Tech": 0.9991412162780762
+      },
+      "app": {
+        "Business": 0.00045549849164672196,
+        "Sci/Tech": 0.9991419315338135,
+        "Sports": 0.00016635959036648273,
+        "World": 0.0002361872757319361
+      },
+      "max_abs_diff": 7.152557373046875e-07,
+      "equal_to_3dp": true
+    }
+  ],
+  "unseen": [
+    {
+      "text": "The 19-year-old saved three match points before winning the Wimbledon final in five sets.",
+      "kind": "in-domain",
+      "expected": "Sports",
+      "predicted": "Sports",
+      "confidence": 0.9993605017662048,
+      "probabilities": {
+        "Business": 0.00015014156815595925,
+        "Sci/Tech": 0.00015521411842200905,
+        "Sports": 0.9993605017662048,
+        "World": 0.00033413953497074544
+      },
+      "correct": true
+    },
+    {
+      "text": "The central bank held interest rates at 4.5% but warned that inflation could stay high into next year.",
+      "kind": "in-domain",
+      "expected": "Business",
+      "predicted": "Business",
+      "confidence": 0.9988617897033691,
+      "probabilities": {
+        "Business": 0.9988617897033691,
+        "Sci/Tech": 0.00039640776230953634,
+        "Sports": 0.00020497538207564503,
+        "World": 0.0005368232959881425
+      },
+      "correct": true
+    },
+    {
+      "text": "Peace talks resumed in Geneva as both governments agreed to a temporary ceasefire along the border.",
+      "kind": "in-domain",
+      "expected": "World",
+      "predicted": "World",
+      "confidence": 0.9991844296455383,
+      "probabilities": {
+        "Business": 0.00028172688325867057,
+        "Sci/Tech": 0.0003821072750724852,
+        "Sports": 0.00015170163533184677,
+        "World": 0.9991844296455383
+      },
+      "correct": true
+    },
+    {
+      "text": "Researchers released an open-source large language model that runs on a laptop and writes working code.",
+      "kind": "modern (post-2005)",
+      "expected": "Sci/Tech",
+      "predicted": "Sci/Tech",
+      "confidence": 0.999140739440918,
+      "probabilities": {
+        "Business": 0.00045215306454338133,
+        "Sci/Tech": 0.999140739440918,
+        "Sports": 0.00017036247299984097,
+        "World": 0.00023676072305534035
+      },
+      "correct": true
+    },
+    {
+      "text": "Bitcoin jumped above $100,000 after US regulators approved the first spot cryptocurrency exchange-traded funds.",
+      "kind": "modern (post-2005)",
+      "expected": "Business",
+      "predicted": "Business",
+      "confidence": 0.9979650974273682,
+      "probabilities": {
+        "Business": 0.9979650974273682,
+        "Sci/Tech": 0.0014935772633180022,
+        "Sports": 0.00020264634804334491,
+        "World": 0.00033874792279675603
+      },
+      "correct": true
+    },
+    {
+      "text": "TikTok creators protested in Washington as Congress debated banning the app over national-security concerns.",
+      "kind": "modern (post-2005)",
+      "expected": "World",
+      "predicted": "Sci/Tech",
+      "confidence": 0.9991405010223389,
+      "probabilities": {
+        "Business": 0.00042239687172695994,
+        "Sci/Tech": 0.9991405010223389,
+        "Sports": 0.0001563403639011085,
+        "World": 0.00028064215439371765
+      },
+      "correct": false
+    }
+  ],
+  "invalid": [
+    {
+      "case": "empty text",
+      "status": 400,
+      "message": "Please enter a news headline or article."
+    },
+    {
+      "case": "only spaces",
+      "status": 400,
+      "message": "Please enter a news headline or article."
+    },
+    {
+      "case": "one word",
+      "status": 400,
+      "message": "Please enter at least 3 words so the topic can be judged."
+    },
+    {
+      "case": "too long (6,000 characters)",
+      "status": 400,
+      "message": "Please keep the text under 5,000 characters (yours has 6,000)."
+    },
+    {
+      "case": "wrong type (number)",
+      "status": 400,
+      "message": "Send JSON like {\"text\": \"your headline\"}."
+    },
+    {
+      "case": "not JSON",
+      "status": 400,
+      "message": "Send JSON like {\"text\": \"your headline\"}."
+    }
+  ],
+  "latency": {
+    "model_median_ms": 17.538333499942382,
+    "model_p95_ms": 18.024333000539627,
+    "app_median_ms": 18.004853999627812,
+    "app_p95_ms": 18.26549999987037,
+    "runs": 30,
+    "torch_threads": 4
+  }
+}

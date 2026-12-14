@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>News topic classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>News topic classifier</h1>
+      <p class="lead">Paste a news headline or a short article. The model predicts its topic: World, Sports, Business or Sci/Tech.</p>
+    </header>
+
+    <section class="scope" aria-label="What this system is for">
+      <strong>What this is for:</strong> an educational prototype showing that a model trained with only 1,200 labelled articles
+      (plus pseudo-labels on unlabelled ones) can tag news by topic. It learned from AG News articles from 2004–05, so it may
+      misjudge topics that appeared later. Don't use it for real decisions.
+    </section>
+
+    <form method="post" action="/">
+      <label for="text">Headline or article</label>
+      <textarea id="text" name="text" rows="6" maxlength="5000" placeholder="e.g. Oil prices rise after OPEC agrees to cut output">{{ text }}</textarea>
+      <div class="actions">
+        <button type="submit">Classify</button>
+        <span class="examples">Try:
+          {% for ex in examples %}
+            <button type="button" class="example" data-text="{{ ex }}">example {{ loop.index }}</button>
+          {% endfor %}
+        </span>
+      </div>
+    </form>
+
+    {% if error %}
+      <div class="message error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if result %}
+      <section class="result" aria-live="polite">
+        <p class="label">Predicted topic</p>
+        <p class="topic">{{ result.label }}</p>
+        <p class="confidence">Confidence: <strong>{{ "%.1f"|format(result.confidence * 100) }}%</strong></p>
+        {% if result.low_confidence %}
+          <div class="message warn">Low confidence (below {{ "%.0f"|format(low_confidence * 100) }}%). The text may mix topics,
+            or be about something the model never saw in its 2004–05 training data. Treat this prediction with caution.</div>
+        {% endif %}
+        <ul class="bars">
+          {% for c in classes %}
+            {% set p = result.probabilities[c] %}
+            <li class="{{ 'top' if c == result.label else '' }}">
+              <span class="name">{{ c }}</span>
+              <span class="track"><span class="fill" style="width: {{ '%.1f'|format(p * 100) }}%"></span></span>
+              <span class="pct">{{ "%.1f"|format(p * 100) }}%</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endif %}
+
+    <footer>DistilBERT fine-tuned with pseudo-labelling on AG News · runs offline on CPU · CMP020L016 portfolio</footer>
+  </main>
+  <script>
+    document.querySelectorAll(".example").forEach(b =>
+      b.addEventListener("click", () => { document.getElementById("text").value = b.dataset.text; }));
+  </script>
+</body>
+</html>

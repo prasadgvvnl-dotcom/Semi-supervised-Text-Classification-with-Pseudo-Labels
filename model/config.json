@@ -1,0 +1,50 @@
+{
+  "model_name": "distilbert-base-uncased",
+  "max_len": 128,
+  "num_labels": 4,
+  "source_tags": [
+    "Reuters",
+    "AP",
+    "AFP",
+    "Sports Network",
+    "CP",
+    "CBS.MW",
+    "Canadian Press",
+    "Update1",
+    "Ticker",
+    "NewsFactor",
+    "Quote, Chart",
+    "Dow Jones",
+    "washingtonpost.com",
+    "Update2",
+    "PC World",
+    "SPACE.com",
+    "USATODAY.com",
+    "Ziff Davis",
+    "newratings.com",
+    "CNN/Money",
+    "COMPUTERWORLD",
+    "InfoWorld",
+    "Update3",
+    "IDG NEWS SERVICE",
+    "MacCentral"
+  ],
+  "min_words": 3,
+  "low_confidence": 0.6,
+  "preprocessing": "src/preprocessing.py::Preprocessor (entities, tags, backslashes, source tags, whitespace)",
+  "provenance": {
+    "run": "st_1pct_s0_t0.9_nobal_p20000",
+    "self_training": {
+      "threshold": 0.9,
+      "balance": false,
+      "pool": 20000
+    },
+    "rounds": 3,
+    "best_round": 3,
+    "lr": 2e-05,
+    "labelled_examples": 1200,
+    "val_macro_f1": 0.9322710377990473,
+    "dataset": "fancyzhx/ag_news (2004\u201305 news)",
+    "exported": "2026-11-17 18:12"
+  }
+}
